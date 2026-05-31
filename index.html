@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofia Coffee</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #faf4ea;
+      color: #222;
+    }
+
+    header {
+      height: 80px;
+      background: #140b06;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 14px;
+    }
+
+    nav a.active {
+      color: #d9a45f;
+      border-bottom: 2px solid #d9a45f;
+      padding-bottom: 8px;
+    }
+
+    .hero {
+      margin-top: 80px;
+      height: 650px;
+      position: relative;
+
+      background-image:
+        linear-gradient(rgba(0, 0, 0, .55),
+          rgba(0, 0, 0, .55)),
+        url("products/slice_1.png");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      align-items: center;
+      padding-left: 120px;
+
+      transition: all .5s ease;
+    }
+
+    .hero.fade {
+      animation: fadeBanner .6s ease;
+    }
+
+    @keyframes fadeBanner {
+      from {
+        opacity: .8;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero-content {
+      color: white;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 100px;
+      font-family: Georgia, serif;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 22px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, .9);
+      max-width: 600px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .5);
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    .dot:hover {
+      transform: scale(1.3);
+    }
+
+    .dot.active {
+      background: #c28b50;
+      width: 36px;
+      border-radius: 20px;
+    }
+
+    .menu-section {
+      padding: 50px 60px;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .tabs button {
+      padding: 14px 40px;
+      border-radius: 30px;
+      border: 1px solid #c9a98c;
+      background: white;
+      color: #6b3f28;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .tabs button:hover {
+      background: #5b2f1f;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(91, 47, 31, .3);
+    }
+
+    .tabs button.active {
+      background: #5b2f1f;
+      color: white;
+      box-shadow: 0 8px 20px rgba(91, 47, 31, .3);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .18);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #9b4f1f;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #3b1f12;
+      color: white;
+      padding: 45px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    footer h4 {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    footer p {
+      color: #e0c7b0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1200px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      header {
+        height: 78px;
+        justify-content: center;
+        padding: 0 16px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        margin-top: 78px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        height: 640px;
+        padding: 0 24px;
+        justify-content: center;
+        text-align: center;
+        background-position: center;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+
+      .hero-content h1 {
+        font-size: 56px;
+        line-height: 1;
+        margin-bottom: 24px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .slider-dots {
+        bottom: 36px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+      }
+
+      .dot.active {
+        width: 34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">☕ SOFIA COFFEE</div>
+    <nav>
+      <!-- <a href="#">TRANG CHỦ</a>
+      <a href="#" class="active">MENU</a>
+      <a href="#">VỀ CHÚNG TÔI</a>
+      <a href="#">BLOG</a>
+      <a href="#">LIÊN HỆ</a> -->
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>MENU</h1>
+      <p>
+        Khám phá các loại thức uống thơm ngon<br>
+        được pha chế từ những nguyên liệu chất lượng nhất.
+      </p>
+    </div>
+
+    <div class="slider-dots">
+      <span class="dot active" onclick="changeSlide(0)"></span>
+      <span class="dot" onclick="changeSlide(1)"></span>
+      <span class="dot" onclick="changeSlide(2)"></span>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="tabs">
+      <button class="active" onclick="filterMenu('all')">TẤT CẢ</button>
+      <button onclick="filterMenu('coffee')">CÀ PHÊ</button>
+      <button onclick="filterMenu('ice')">ĐÁ XAY</button>
+      <button onclick="filterMenu('tea')">TRÀ</button>
+      <button onclick="filterMenu('other')">ĐỒ UỐNG KHÁC</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <footer>
+    <div>
+      <h4>NGUYÊN LIỆU CHẤT LƯỢNG</h4>
+      <p>Chúng tôi chỉ sử dụng nguyên liệu chất lượng cao.</p>
+    </div>
+    <div>
+      <h4>PHA CHẾ TẬN TÂM</h4>
+      <p>Đội ngũ barista giàu kinh nghiệm, pha chế bằng cả đam mê.</p>
+    </div>
+    <div>
+      <h4>KHÔNG GIAN ẤM CÚNG</h4>
+      <p>Không gian thoải mái, lý tưởng để thư giãn và làm việc.</p>
+    </div>
+    <div>
+      <h4>KHÁCH HÀNG LÀ TRUNG TÂM</h4>
+      <p>Sự hài lòng của bạn là ưu tiên hàng đầu của chúng tôi.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: "Cà Phê Đen Đá",
+        price: "25.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600"
+      },
+      {
+        name: "Cà Phê Sữa Đá",
+        price: "29.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"
+      },
+      {
+        name: "Cà Phê Đen Nóng",
+        price: "25.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+      },
+      {
+        name: "Cà Phê Sữa Nóng",
+        price: "29.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600"
+      },
+      {
+        name: "Cà Phê Cốt Dừa",
+        price: "35.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1522992319-0365e5f11656?w=600"
+      },
+      {
+        name: "Bạc Xỉu Đá",
+        price: "29.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600"
+      },
+      {
+        name: "Caramel Macchiato",
+        price: "45.000đ",
+        category: "coffee",
+        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=600"
+      },
+      {
+        name: "Mocha Đá Xay",
+        price: "49.000đ",
+        category: "ice",
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600"
+      },
+      {
+        name: "Matcha Đá Xay",
+        price: "49.000đ",
+        category: "ice",
+        image: "https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600"
+      },
+      {
+        name: "Trà Đào",
+        price: "35.000đ",
+        category: "tea",
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"
+      },
+      {
+        name: "Trà Chanh",
+        price: "30.000đ",
+        category: "tea",
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"
+      },
+      {
+        name: "Trà Sữa Phun Thạch",
+        category: "tea",
+        image: "products/tra_sua_phun_thach.jpg"
+      },
+      {
+        name: "Trà Sữa Thái Xanh",
+        category: "tea",
+        image: "products/tra_sua_thai_xanh.jpg"
+      },
+      {
+        name: "Trà Sữa Truyền Thống",
+        category: "tea",
+        image: "products/tra_sua_truyen_thong.jpg"
+      },
+      {
+        name: "Sinh Tố",
+        category: "ice",
+        image: "products/sinh_to.jpg"
+      },
+      {
+        name: "Sinh Tố Trái Cây Dầm",
+        category: "ice",
+        image: "products/sinh_to_trai_cay_dam.jpg"
+      },
+      {
+        name: "Kem Ly Sinh Tố Dâu",
+        category: "other",
+        image: "products/kem_ly_sinh_to_dau.jpg"
+      },
+      {
+        name: "Kem Ly Sinh Tố Việt Quất",
+        category: "other",
+        image: "products/kem_ly_sinh_to_viet_quat.jpg"
+      },
+      {
+        name: "Kem Ly Sinh Tố Xoài",
+        category: "other",
+        image: "products/kem_ly_sinh_to_xoai.jpg"
+      },
+      {
+        name: "Kem Colano Ốc Quế Dâu",
+        category: "other",
+        image: "products/kem_colano_oc_que_dau.jpg"
+      },
+      {
+        name: "Kem Ký Size M",
+        category: "other",
+        image: "products/kem_ky_size_m.jpg"
+      },
+      {
+        name: "Kem Ký Size Lớn",
+        category: "other",
+        image: "products/kem_ky_size_lon.jpg"
+      }
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    const buttons = document.querySelectorAll(".tabs button");
+
+    function renderProducts(list) {
+      productGrid.innerHTML = "";
+
+      list.forEach(product => {
+        productGrid.innerHTML += `
+          <div class="product-card">
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-info">
+              <h3>${product.name}</h3>
+              <div class="price">${product.price ? product.price : ""}</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterMenu(category) {
+      buttons.forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+
+      if (category === "all") {
+        renderProducts(products);
+      } else {
+        const filtered = products.filter(item => item.category === category);
+        renderProducts(filtered);
+      }
+    }
+
+    renderProducts(products);
+
+    const hero = document.querySelector(".hero");
+    const dots = document.querySelectorAll(".dot");
+
+    const slides = [
+      "products/slice_1.png",
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80",
+      "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=80"
+    ];
+
+    let currentSlide = 0;
+
+    function changeSlide(index) {
+
+      currentSlide = index;
+
+      hero.classList.remove("fade");
+
+      setTimeout(() => {
+        hero.style.backgroundImage =
+          `linear-gradient(
+            rgba(0,0,0,.55),
+            rgba(0,0,0,.55)
+        ),
+        url('${slides[index]}')`;
+
+        hero.classList.add("fade");
+      }, 50);
+
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[index].classList.add("active");
+    }
+
+    setInterval(() => {
+      currentSlide++;
+
+      if (currentSlide >= slides.length) {
+        currentSlide = 0;
+      }
+
+      changeSlide(currentSlide);
+
+    }, 3000);
+  </script>
+
+</body>
+
+</html>
